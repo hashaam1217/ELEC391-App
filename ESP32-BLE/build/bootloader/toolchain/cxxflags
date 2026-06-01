@@ -1,0 +1,6 @@
+"-specs=/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader/specs/picolibc.specs"
+-mlongcalls
+-fno-builtin-memcpy
+-fno-builtin-memset
+-fno-builtin-bzero
+-fno-rtti

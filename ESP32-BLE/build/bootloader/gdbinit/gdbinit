@@ -1,0 +1,2 @@
+source /Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader/gdbinit/symbols
+source /Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader/gdbinit/connect

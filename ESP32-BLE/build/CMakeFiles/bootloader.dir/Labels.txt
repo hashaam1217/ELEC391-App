@@ -1,0 +1,13 @@
+# Target labels
+ bootloader
+# Source files and their labels
+/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/CMakeFiles/bootloader
+/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/CMakeFiles/bootloader.rule
+/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/CMakeFiles/bootloader-complete.rule
+/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+/Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule

@@ -1,0 +1,16 @@
+Command: ninja all
+[1/7] Performing build step for 'bootloader'
+[1/1] cd /Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader && /Users/hashaamzafar/.espressif/tools/python/v6.0.1/venv/bin/python /Users/hashaamzafar/.espressif/v6.0.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/bootloader/bootloader.bin
+Bootloader binary size 0x5240 bytes. 0x2dc0 bytes (36%) free.
+[2/7] No install step for 'bootloader'
+[3/7] Completed 'bootloader'
+[4/7] Generating esp-idf/esp_system/ld/sections.ld
+[5/7] Linking CXX executable ESP32-BLE.elf
+[6/7] Generating binary image from built executable
+esptool v5.3.0
+Creating ESP32-S3 image...
+Merged 3 ELF sections.
+Successfully created ESP32-S3 image.
+Generated /Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/ESP32-BLE.bin
+[7/7] cd /Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build && /Users/hashaamzafar/.espressif/tools/python/v6.0.1/venv/bin/python /Users/hashaamzafar/.espressif/v6.0.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/partition_table/partition-table.bin /Users/hashaamzafar/Documents/code/ELEC391-App/ESP32-BLE/build/ESP32-BLE.bin
+ESP32-BLE.bin binary size 0x6c510 bytes. Smallest app partition is 0x100000 bytes. 0x93af0 bytes (58%) free.
