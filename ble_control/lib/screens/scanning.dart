@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class BluetoothScreen extends StatefulWidget {
   @override
@@ -10,11 +11,23 @@ class _BluetoothScreenState extends State<BluetoothScreen> {
   @override
   void initState() {
     super.initState();
+    _initBluetooth();
+  }
+
+  Future<void> _initBluetooth() async {
+    await [Permission.bluetoothScan, Permission.bluetoothConnect].request();
     FlutterBluePlus.adapterState.listen((state) {
       if (state == BluetoothAdapterState.on && !FlutterBluePlus.isScanningNow) {
         FlutterBluePlus.startScan(timeout: const Duration(seconds: 15));
       }
     });
+  }
+
+  Future<void> _startScan() async {
+    final statuses = await [Permission.bluetoothScan, Permission.bluetoothConnect].request();
+    if (statuses.values.every((s) => s.isGranted)) {
+      FlutterBluePlus.startScan(timeout: const Duration(seconds: 15));
+    }
   }
 
   @override
@@ -69,7 +82,13 @@ class _BluetoothScreenState extends State<BluetoothScreen> {
               stream: FlutterBluePlus.scanResults,
               initialData: const [],
               builder: (context, snapshot) {
-                final results = snapshot.data ?? [];
+                final results = List<ScanResult>.from(snapshot.data ?? [])
+                  ..sort((a, b) {
+                    final aHasName = a.device.platformName.isNotEmpty || a.advertisementData.advName.isNotEmpty;
+                    final bHasName = b.device.platformName.isNotEmpty || b.advertisementData.advName.isNotEmpty;
+                    if (aHasName == bHasName) return 0;
+                    return aHasName ? -1 : 1;
+                  });
                 return Column(
                   children: [
                     StreamBuilder<bool>(
@@ -119,7 +138,7 @@ class _BluetoothScreenState extends State<BluetoothScreen> {
           return FloatingActionButton(
             onPressed: isScanning
                 ? () => FlutterBluePlus.stopScan()
-                : () => FlutterBluePlus.startScan(timeout: const Duration(seconds: 15)),
+                : _startScan,
             child: Icon(isScanning ? Icons.stop : Icons.search),
           );
         },

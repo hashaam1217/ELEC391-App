@@ -105,7 +105,7 @@ class _ControlScreenState extends State<ControlScreen> {
                 return RefreshIndicator(
                   onRefresh: _discoverServices,
                   child: ListView.builder(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    padding: const EdgeInsets.only(top: 8, bottom: 80),
                     itemCount: _services.length,
                     itemBuilder: (context, i) =>
                         _ServiceTile(service: _services[i]),
