@@ -220,7 +220,7 @@ class _CharacteristicTileState extends State<_CharacteristicTile> {
                 children: [
                   const Text('Mode: '),
                   ChoiceChip(
-                    label: const Text('Hex'),
+                    label: const Text('Decimal'),
                     selected: !asText,
                     onSelected: (_) => setDlgState(() => asText = false),
                   ),
@@ -237,8 +237,8 @@ class _CharacteristicTileState extends State<_CharacteristicTile> {
                 controller: controller,
                 autofocus: true,
                 decoration: InputDecoration(
-                  labelText: asText ? 'ASCII string' : 'Hex bytes (e.g. 01 FF A0)',
-                  hintText: asText ? 'hello' : '01 FF A0',
+                  labelText: asText ? 'ASCII string' : 'Decimal bytes (e.g. 1 255 160)',
+                  hintText: asText ? 'hello' : '1 255 160',
                   border: const OutlineInputBorder(),
                 ),
               ),
@@ -260,10 +260,10 @@ class _CharacteristicTileState extends State<_CharacteristicTile> {
                     bytes = text
                         .split(RegExp(r'[\s,]+'))
                         .where((s) => s.isNotEmpty)
-                        .map((s) => int.parse(s, radix: 16))
+                        .map((s) => int.parse(s))
                         .toList();
                   } catch (_) {
-                    _snack('Invalid hex input');
+                    _snack('Invalid decimal input');
                     return;
                   }
                 }
